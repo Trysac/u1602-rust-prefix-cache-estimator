@@ -61,15 +61,8 @@ fn the_readme_names_the_documented_items() {
         "make ci",
         "[--block-size N] [--capacity-blocks N] [--format text|json] [file]",
     ] {
-        let _ = lit;
+        assert!(readme.contains(lit), "README lacks {lit}");
     }
-    assert!(readme.contains("ReadError::Line { line, .. }"));
-    assert!(readme.contains("Estimate::peak_tracked_blocks"));
-    assert!(readme.contains("make ci"));
-    assert!(readme.contains(
-        "trysac-rust-prefix-cache-estimator [--block-size N] [--capacity-blocks N] [--format text|json] [file]"
-    ));
-    assert!("Estimate::breaks".starts_with("Estimate"));
 }
 
 #[test]

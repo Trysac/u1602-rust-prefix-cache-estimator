@@ -30,7 +30,8 @@ assert_eq!(estimate.breaks[0].position, 6);
 ```
 
 The simulator caches only full blocks, a block matches only when every block before it matches, and the
-least recently used block is evicted at capacity. `suggest_order(requests, config)` returns a sending order
+least recently used block is evicted at capacity. `Estimate::breaks` names the variable part that cuts a
+shared prefix (`Date`, `Identifier`, `Name` or `Other`) and its position in the prompt. `suggest_order(requests, config)` returns a sending order
 and the estimated gain over the given order, never an order worse than the given one.
 `RequestReader::new(reader)` streams requests and reports a bad line as `ReadError::Line { line, .. }`.
 
@@ -53,10 +54,10 @@ the file size. `Estimate::peak_tracked_blocks` reports the most blocks held.
 ```sh
 make ci
 cargo test
-LARGE_FILE_GIB=1 cargo test --release --test large_file -- --ignored --nocapture
+cargo run --release --example large_file -- 1
 ```
 
-The last command streams a generated 1 GiB input and prints the elapsed time and the peak tracked blocks.
+The last command streams a generated input of the given size in GiB and prints the elapsed time and the peak tracked blocks.
 
 ## Limits
 
