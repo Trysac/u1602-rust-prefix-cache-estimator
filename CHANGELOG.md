@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added the prefix cache estimator: JSON Lines reader, block cache simulator, shared-start groups, break classification, order suggestion and the `rust-prefix-cache-estimator` command line.
 - Initial project structure from the factory utility template.
